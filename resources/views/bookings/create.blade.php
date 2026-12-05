@@ -33,9 +33,9 @@
                     <label class="form-label">Способ оплаты</label>
                     <select name="payment_method" class="form-select" required>
                         <option value="">-- Выберите --</option>
-                        <option>Банковская карта</option>
-                        <option>СБП</option>
-                        <option>Безналичный расчет</option>
+                        <option value="credit">Банковская карта</option>
+                        <option value="transfer">Перевод</option>
+                        <option value="cash">Наличка</option>
                     </select>
                 </div>
                 <button class="btn btn-accent w-100">Отправить заявку</button>

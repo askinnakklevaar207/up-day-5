@@ -22,8 +22,8 @@
                             <td>{{ $b->payment_method }}</td>
                             <td>
                                 <span class="badge
-                                    @if($b->status === 'Новая') badge-new
-                                    @elseif($b->status === 'Мероприятие назначено') badge-assigned
+                                    @if($b->status === 'new') badge-new
+                                    @elseif($b->status === 'set') badge-assigned
                                     @else badge-completed @endif">
                                     {{ $b->status }}
                                 </span>

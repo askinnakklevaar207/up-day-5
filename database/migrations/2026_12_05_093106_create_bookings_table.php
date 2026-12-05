@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('room_id')->constrained()->cascadeOnDelete();
             $table->dateTime('start_datetime');
-            $table->enum('pyament_method', ['credit', 'transfer', 'cash']);
+            $table->enum('payment_method', ['credit', 'transfer', 'cash']);
             $table->enum('status', ['new', 'set', 'end'])->default('new');
             $table->timestamps();
         });

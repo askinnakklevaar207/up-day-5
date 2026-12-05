@@ -14,6 +14,10 @@ class Booking extends Model
         'payment_method',
         'status'
     ];
+
+    protected $casts = [
+        'start_datetime' => 'datetime',
+    ];
     
     public function user(): BelongsTo {
         return $this->belongsTo(User::class);

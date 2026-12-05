@@ -7,7 +7,7 @@ use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
-Route::get('/', '/login');
+Route::redirect('/', '/login');
 
 Route::middleware('guest')->group(function () {
     Route::get('/register',[AuthController::class, 'showReg'])->name('register');

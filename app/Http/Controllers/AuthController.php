@@ -19,7 +19,7 @@ class AuthController extends Controller
         return view("auth.login");
     }
 
-    public function Register(AuthRequests $request){
+    public function register(AuthRequests $request){
         $data=$request->validated();
         User::create([
             "login"=> $data["login"],
@@ -32,11 +32,11 @@ class AuthController extends Controller
         return redirect()->route("login")->with("success","Регистрация прошла успешно!");
     }
 
-    public function Login(LoginRequests $request){
+    public function login(LoginRequests $request){
         $cred=$request->validated();
-        if(Auth::attempt([$cred->login, $cred->password], true)){
+        if(Auth::attempt(['login' => $cred['login'], 'password' => $cred['password']], true)){
             $request->session()->regenerate();
-            return redirect()->route("/dashboard")->with("success","Добро пожаловать!");
+            return redirect()->route("dashboard")->with("success","Добро пожаловать!");
         }
         return back()->withErrors(["login"=>'Неверный логин или пароль']);
     }

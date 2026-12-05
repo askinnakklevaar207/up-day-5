@@ -23,10 +23,10 @@ class AuthRequests extends FormRequest
     public function rules(): array
     {
         return [
-            'login'=>'required|string|min:6|regex:/^[A-Za-z0-9]+$/|unique: users,login',
-            'fio'=>'required|string|regex:/^[А-Яа-яё-Ё]+$/',
+            'login'=>'required|string|min:6|regex:/^[A-Za-z0-9]+$/|unique:users,login',
+            'fio'=>'required|string|regex:/^[А-ЯЁа-яё\s\-]+$/u',
             'email'=>'required|email|max:255|unique:users,email',
-            'phone'=>'required|string|regex:/^\{+d}\({d3}\)\{d3}-\{d2}\-\{d2}$/',
+            'phone'=>'required|string|regex:/^\+\d\(\d{3}\)\d{3}-\d{2}-\d{2}$/',
             'password'=> 'required|string|min:8',
             'role'=>'user'
         ];

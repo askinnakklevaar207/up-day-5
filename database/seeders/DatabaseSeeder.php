@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Models\Room;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -21,6 +22,7 @@ class DatabaseSeeder extends Seeder
             'fio'=>'Администратор приложения',
             'email'=>'admin_conferences@mail.com',
             'phone'=>'+7(900)000-00-00',
+            'password'=>Hash::make('Demo20'),
             'role'=>'admin',
         ]);
 

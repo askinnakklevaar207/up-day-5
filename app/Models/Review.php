@@ -14,6 +14,32 @@ class Review extends Model
         'comment'
     ];
 
+    protected $casts = [
+        'start_datetime' => 'datetime'
+    ];
+
+    public const STATUS_LABELS = [
+        'new' => 'Новая',
+        'set' => 'Мероприятие назначено',
+        'end' => 'Мероприятие завершено',
+    ];
+
+    public const PAYMENT_LABELS = [
+        'credit'  => 'Банковская карта',
+        'transfer'=> 'Перевод',
+        'cash'    => 'Наличные',
+    ];
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::STATUS_LABELS[$this->status] ?? $this->status;
+    }
+
+    public function getPaymentLabelAttribute(): string
+    {
+        return self::PAYMENT_LABELS[$this->payment_method] ?? $this->payment_method;
+    }
+
     public function user(): BelongsTo {
         return $this->belongsTo(User::class);
     }

@@ -26,7 +26,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">ФИО</label>
-                    <input type="text" name="full_name" class="form-control" required>
+                    <input type="text" name="fio" class="form-control" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Телефон</label>

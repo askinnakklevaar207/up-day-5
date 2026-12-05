@@ -23,6 +23,7 @@ class ReviewRequests extends FormRequest
     public function rules(): array
     {
         return [
+            "user_id"=> "required|exists:users,id",
             'room_id'=>'required|exists:rooms,id',
             'rating'=> 'required|integer|min:1|max:5',
             'comment'=> 'nullable|max:1000',

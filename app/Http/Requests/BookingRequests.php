@@ -26,7 +26,7 @@ class BookingRequests extends FormRequest
             'room_id'=>'required|exists:rooms,id',
             'start_datetime'=> 'required|date|after_or_equal:now',
             'payment_method'=> 'required|in:credit,transfer,cash',
-            'status'=>'required|in:new,set,end'
+            'status'=>'new'
         ];
     }
 }

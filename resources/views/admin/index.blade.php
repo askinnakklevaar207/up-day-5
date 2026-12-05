@@ -21,8 +21,8 @@
                 <td>{{ $b->payment_method }}</td>
                 <td>
                     <span class="badge
-                        @if($b->status === 'Новая') badge-new
-                        @elseif($b->status === 'Мероприятие назначено') badge-assigned
+                        @if($b->status === 'new') badge-new
+                        @elseif($b->status === 'set') badge-assigned
                         @else badge-completed @endif">
                         {{ $b->status }}
                     </span>
@@ -31,9 +31,9 @@
                     <form method="POST" action="{{ route('admin.booking.update', $b) }}" class="d-flex gap-1">
                         @csrf @method('PATCH')
                         <select name="status" class="form-select form-select-sm" style="width:auto">
-                            <option {{ $b->status === 'Новая' ? 'selected' : '' }}>Новая</option>
-                            <option {{ $b->status === 'Мероприятие назначено' ? 'selected' : '' }}>Мероприятие назначено</option>
-                            <option {{ $b->status === 'Мероприятие завершено' ? 'selected' : '' }}>Мероприятие завершено</option>
+                            <option {{ $b->status === 'new' ? 'selected' : '' }}>Новая</option>
+                            <option {{ $b->status === 'set' ? 'selected' : '' }}>Мероприятие назначено</option>
+                            <option {{ $b->status === 'end' ? 'selected' : '' }}>Мероприятие завершено</option>
                         </select>
                         <button class="btn btn-sm btn-accent">Сохранить</button>
                     </form>
